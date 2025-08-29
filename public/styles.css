@@ -1,0 +1,104 @@
+:root{
+  --bg: #0b0b0c;
+  --panel: #111113;
+  --text: #e7e7ea;
+  --muted: #a0a0a6;
+  --bubble-left: #2a2a2f;
+  --bubble-right: #007aff;
+  --bubble-right-text: #fff;
+  --border: #1b1b1f;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: linear-gradient(180deg, #0a0a0b, #0b0b0c);
+}
+
+.app-header, .app-footer {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(17,17,19,0.9);
+  backdrop-filter: saturate(120%) blur(8px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+.app-footer { top: auto; bottom: 0; border-top: 1px solid var(--border); border-bottom: none; }
+
+.title { font-weight: 600; letter-spacing: 0.2px; }
+.actions { display: flex; gap: 8px; }
+
+.btn {
+  appearance: none; border: 1px solid var(--border); background: #16161a; color: var(--text);
+  padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
+}
+.btn:hover { background: #1a1a1f; }
+.file-input-label { display: inline-flex; align-items: center; }
+
+.app-main { height: calc(100vh - 104px); display: grid; grid-template-rows: auto 1fr; }
+.dropzone {
+  border: 1px dashed var(--border); border-radius: 14px; margin: 12px 16px; padding: 16px; color: var(--muted);
+  display: flex; align-items: center; justify-content: center; background: #101013;
+}
+.dropzone.dragover { border-color: #357aff; background: #0f1420; }
+.dz-inner { text-align: center; font-size: 14px; }
+.hint { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+.chat {
+  overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+
+.row { display: flex; gap: 8px; }
+.row.user { justify-content: flex-end; }
+.row.assistant { justify-content: flex-start; }
+
+.bubble {
+  max-width: min(80ch, 80%);
+  padding: 10px 12px; border-radius: 18px; line-height: 1.35; font-size: 15px;
+  white-space: pre-wrap; word-wrap: break-word; word-break: break-word;
+}
+
+.assistant .bubble { background: var(--bubble-left); color: var(--text); border-bottom-left-radius: 6px; }
+.user .bubble { background: var(--bubble-right); color: var(--bubble-right-text); border-bottom-right-radius: 6px; }
+
+.meta { color: var(--muted); font-size: 12px; padding: 8px 16px; }
+.timestamp { color: var(--muted); font-size: 11px; margin: 2px 6px; }
+
+.system-note {
+  align-self: center; color: var(--muted); font-size: 12px;
+  background: #141418; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+}
+
+/* Markdown bubble adjustments */
+.bubble.markdown {
+  padding: 12px 14px;
+}
+.bubble.markdown h1,
+.bubble.markdown h2,
+.bubble.markdown h3,
+.bubble.markdown h4,
+.bubble.markdown h5,
+.bubble.markdown h6 { margin: 0.4em 0 0.3em; line-height: 1.15; }
+.bubble.markdown h1 { font-size: 1.25rem; }
+.bubble.markdown h2 { font-size: 1.15rem; }
+.bubble.markdown h3 { font-size: 1.05rem; }
+.bubble.markdown p { margin: 0.3em 0; }
+.bubble.markdown ul, .bubble.markdown ol { margin: 0.25em 0 0.25em 1.25em; }
+.bubble.markdown li { margin: 0.15em 0; }
+.bubble.markdown code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+.bubble.markdown pre { background: rgba(0,0,0,0.35); border: 1px solid var(--border); padding: 10px; border-radius: 10px; overflow: auto; }
+.bubble.markdown pre code { background: transparent; padding: 0; }
+.bubble.markdown a { color: #a8c7ff; text-decoration: underline; word-break: break-all; }
+.bubble.markdown blockquote { margin: 0.25em 0; padding-left: 0.75em; border-left: 3px solid rgba(255,255,255,0.15); color: var(--muted); }
+.bubble.markdown img { max-width: 100%; border-radius: 8px; display: block; margin: 6px 0; }
+
+@media (max-width: 600px) {
+  .bubble { max-width: 90%; font-size: 14px; }
+}

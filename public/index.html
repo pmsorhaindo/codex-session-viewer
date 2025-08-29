@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codex Session Viewer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="title">Codex Session Viewer</div>
+      <div class="actions">
+        <button id="open-filepicker" class="btn">Open .jsonl</button>
+        <label class="btn file-input-label">
+          <input id="file-input" type="file" accept=".jsonl" hidden />
+          Choose File
+        </label>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="dropzone" class="dropzone">
+        <div class="dz-inner">
+          Drop a .jsonl here or use the buttons above.
+          <div class="hint">Pro tip: On macOS, press Cmd + Shift + . to show hidden folders (like .codex) in the picker.</div>
+        </div>
+      </section>
+
+      <section id="chat" class="chat" aria-live="polite" aria-busy="false"></section>
+    </main>
+
+    <footer class="app-footer">
+      <div id="file-meta" class="meta">No file loaded</div>
+    </footer>
+
+    <script type="module" src="/build/main.js"></script>
+  </body>
+  </html>
+
